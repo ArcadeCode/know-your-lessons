@@ -64,7 +64,12 @@ export default function SessionRunner({ onToast }) {
       return
     }
     const current = queue[index]
-    const result = compareAnswers(answer, current.answer, tolerant ? 'tolerant' : 'strict')
+    // La bascule de session autorise (ou non) la tolérance ; si elle est
+    // désactivée, tout est corrigé strictement. Si elle est activée, chaque
+    // fiche applique son propre réglage (tolérante par défaut, ou exacte
+    // pour les réponses courtes/précises comme "1+1 ? -> 2").
+    const effectiveMode = tolerant ? (current.matchMode === 'strict' ? 'strict' : 'tolerant') : 'strict'
+    const result = compareAnswers(answer, current.answer, effectiveMode)
     setMark(result)
     setResults((prev) => [...prev, { card: current, correct: result.correct }])
   }
@@ -131,7 +136,7 @@ export default function SessionRunner({ onToast }) {
                   checked={tolerant}
                   onChange={(e) => setTolerant(e.target.checked)}
                 />
-                Correction tolérante (accents, ponctuation, pluriel, petites fautes)
+                Autoriser la correction tolérante (s'applique aux fiches marquées « Tolérante »)
               </label>
             </div>
 
@@ -154,6 +159,9 @@ export default function SessionRunner({ onToast }) {
           Question {index + 1} / {queue.length}
         </p>
         <div className="study-card">
+          {current.matchMode === 'strict' && (
+            <span className="exact-tag">Réponse exacte attendue</span>
+          )}
           <p className="study-question">{current.question}</p>
           <form className="answer-form" onSubmit={handleSubmitAnswer}>
             <input

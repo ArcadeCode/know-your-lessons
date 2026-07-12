@@ -61,8 +61,18 @@ export function compareAnswers(userAnswer, expectedAnswer, mode = 'tolerant') {
   if (nUser === nExpected) return { correct: true, distance: 0 }
 
   const distance = levenshtein(nUser, nExpected)
-  // Tolérance proportionnelle à la longueur : ~1 erreur / 8 caractères,
-  // avec un minimum d'1 caractère pour absorber les fautes de frappe isolées.
-  const threshold = Math.max(1, Math.floor(nExpected.length / 8))
+  const threshold = toleranceThreshold(nExpected.length)
   return { correct: distance <= threshold, distance }
+}
+
+// Tolérance proportionnelle à la longueur de la réponse attendue.
+// Sur une réponse très courte (ex. "2" pour 1+1), une distance de 1 suffit
+// à transformer n'importe quel caractère en n'importe quel autre : autoriser
+// une tolérance dans ce cas rendrait quasiment toute réponse "correcte".
+// On exige donc une correspondance exacte (après normalisation) en dessous
+// de 3 caractères, et on ne tolère qu'une seule faute jusqu'à 8 caractères.
+function toleranceThreshold(expectedLength) {
+  if (expectedLength <= 2) return 0
+  if (expectedLength <= 8) return 1
+  return Math.floor(expectedLength / 8)
 }

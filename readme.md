@@ -2,8 +2,8 @@
 
 PWA de rédaction et de révision de flashcards. Ce dépôt correspond au **MVP** décrit dans `design.md` : stockage local (IndexedDB) + import/export CSV compressé. **Le bot Discord, la compatibilité Anki et la saisie photo/LaTeX (fonctionnalités V2) ne sont pas implémentés ici.**
 
-> [!NOTE] Utilisation de l'IA
-> Ce projet est vibe-codé avec Sonnet 5
+> [!NOTE]
+> Usage of Sonnet 5 was used to make this project.
 
 ## Démarrer en développement
 

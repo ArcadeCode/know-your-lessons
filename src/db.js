@@ -12,7 +12,8 @@ db.version(1).stores({
   sessions: 'id, createdAt'
 })
 
-export const FORMAT_VERSION = 1
+// v2 : ajout de la colonne `mode` (correction stricte/tolérante par fiche)
+export const FORMAT_VERSION = 2
 
 export function newId() {
   return crypto.randomUUID()
@@ -48,13 +49,14 @@ export async function listCards(deckId) {
   return db.cards.where('deckId').equals(deckId).sortBy('order')
 }
 
-export async function addCard(deckId, question, answer) {
+export async function addCard(deckId, question, answer, matchMode = 'tolerant') {
   const count = await db.cards.where('deckId').equals(deckId).count()
   const card = {
     id: newId(),
     deckId,
     question,
     answer,
+    matchMode: matchMode === 'strict' ? 'strict' : 'tolerant',
     order: count,
     createdAt: Date.now(),
     updatedAt: Date.now()
@@ -70,5 +72,16 @@ export async function updateCard(cardId, changes) {
 
 export async function deleteCard(cardId, deckId) {
   await db.cards.delete(cardId)
+  await db.decks.update(deckId, { updatedAt: Date.now() })
+}
+
+export async function deleteCards(cardIds, deckId) {
+  await db.cards.bulkDelete(cardIds)
+  await db.decks.update(deckId, { updatedAt: Date.now() })
+}
+
+export async function setCardsMatchMode(cardIds, matchMode, deckId) {
+  const mode = matchMode === 'strict' ? 'strict' : 'tolerant'
+  await Promise.all(cardIds.map((id) => db.cards.update(id, { matchMode: mode, updatedAt: Date.now() })))
   await db.decks.update(deckId, { updatedAt: Date.now() })
 }

@@ -254,14 +254,19 @@ button {
 /* Fiche = carte bristol lignée avec un "trou de perforation" */
 .card-row {
   display: grid;
-  grid-template-columns: 24px 1fr 1fr auto;
+  grid-template-columns: 20px 1fr 1fr 112px auto;
   gap: 10px;
   align-items: start;
   padding: 10px 8px 10px 0;
   border-bottom: 1px dashed var(--paper-line);
+  border-radius: 6px;
 }
 
 .card-row:last-child { border-bottom: none; }
+
+.card-row.is-selected {
+  background: rgba(31, 63, 99, 0.06);
+}
 
 .card-punch {
   width: 12px;
@@ -270,6 +275,73 @@ button {
   background: var(--paper);
   border: 1px solid var(--paper-line);
   margin-top: 8px;
+}
+
+/* Case à cocher stylée comme un trou de perforation de fiche bristol */
+.card-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--paper-line);
+  background: var(--paper);
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.card-select:checked {
+  background: var(--cover);
+  border-color: var(--cover);
+  box-shadow: inset 0 0 0 2px var(--card-bg);
+}
+
+.mode-select {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  padding: 8px 8px;
+  border: 1px solid var(--paper-line);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--ink);
+  width: 100%;
+}
+
+.mode-select:focus { border-color: var(--cover-light); }
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.select-all-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.bulk-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.bulk-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-right: 4px;
 }
 
 .card-field {
@@ -298,16 +370,17 @@ button {
   padding-top: 16px;
   border-top: 2px solid var(--cover);
   display: grid;
-  grid-template-columns: 24px 1fr 1fr auto;
+  grid-template-columns: 20px 1fr 1fr 112px auto;
   gap: 10px;
   align-items: start;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .card-row, .new-card-form {
     grid-template-columns: 1fr;
   }
   .card-punch { display: none; }
+  .card-select { margin-top: 0; }
 }
 
 .field-label {
@@ -389,6 +462,19 @@ button {
   left: 42px;
   width: 1px;
   background: rgba(178, 58, 46, 0.3);
+}
+
+.exact-tag {
+  display: inline-block;
+  margin: 0 0 10px 18px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--error-bg);
+  color: var(--error);
+  font-family: var(--font-ui);
 }
 
 .study-question {
