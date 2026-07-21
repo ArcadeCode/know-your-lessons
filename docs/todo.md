@@ -57,5 +57,6 @@ This file tracks all tasks and improvements for the project. Each task is organi
 - [x] LaTex view doesn't work.
 
 - [x] Adding LaTex editing and view system.
+- [x] Add icon to the tab.
 
 - [x] Gosh refactoring this monstrosity of files and folder is our priority !
