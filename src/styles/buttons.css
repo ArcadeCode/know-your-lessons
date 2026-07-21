@@ -1,0 +1,46 @@
+/* Shared button variants used across every screen. */
+
+.btn {
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 7px;
+  border: 2px solid var(--cover);
+  background: var(--card-bg);
+  color: var(--cover);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover { background: #f1eee2; }
+
+.btn-primary {
+  background: var(--cover);
+  color: var(--card-bg);
+}
+
+.btn-primary:hover { background: var(--cover-light); }
+
+.btn-danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.btn-danger:hover { background: var(--error-bg); }
+
+.btn-correct {
+  border-color: var(--correct);
+  color: var(--correct);
+}
+
+.btn-correct:hover { background: var(--correct-bg); }
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn-ghost:hover { background: rgba(32, 42, 60, 0.06); }
+
+.btn-sm { padding: 6px 11px; font-size: 13px; }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }

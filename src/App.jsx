@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react'
-import DeckManager from './components/DeckManager.jsx'
-import SessionRunner from './components/SessionRunner.jsx'
+import DeckManager from './components/DeckManager'
+import SessionRunner from './components/SessionRunner'
 
 const TABS = [
   { id: 'decks', label: 'Paquets' },

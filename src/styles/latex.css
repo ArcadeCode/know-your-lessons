@@ -1,0 +1,81 @@
+/* LaTeX editing/preview: LatexField toolbar, MathLive formula composer,
+   and inline error styling for invalid LaTeX in LatexPreview. */
+
+.latex-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.latex-field-toolbar {
+  display: flex;
+  gap: 6px;
+  position: relative;
+}
+
+.latex-field-preview {
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px dashed var(--paper-line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 20px;
+  overflow-x: auto;
+}
+
+.latex-error {
+  color: var(--error);
+  background: var(--error-bg);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.latex-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.latex-composer-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.latex-picker-symbol {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  min-width: 34px;
+  padding: 6px 8px;
+  border: 1px solid var(--paper-line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.latex-picker-symbol:hover {
+  border-color: var(--cover-light);
+  background: var(--card-bg);
+}
+
+.latex-composer-field {
+  width: 100%;
+  min-height: 44px;
+  font-size: 18px;
+  border: 1px solid var(--paper-line);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.latex-composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

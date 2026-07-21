@@ -1,7 +1,9 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
-import './styles.css'
+import './styles/index.css'
+import 'katex/dist/katex.min.css'
+import 'mathlive' // registers the <math-field> custom element
 import { registerSW } from 'virtual:pwa-register'
 
 registerSW({ immediate: true })
