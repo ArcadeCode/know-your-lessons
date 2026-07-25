@@ -21,7 +21,7 @@ This file tracks all tasks and improvements for the project. Each task is organi
 ---
 
 ## Bug & others Fixes
-- [ ] Rectify LaTex editor view to be able to see something on the screen and not the big keyboard.
+- [ ] When adding a new Card with only the question or the answer field wrote and pressing "Ajouter" the card will not be saved and all work on will be deleted, need refacto to add uncompleted cards and show them in `SessionRunner` only if completed.
 
 ## Enhancements
 - [ ] Add a complete "edit card" button to have a better editing space and remove unused visual informations on the screen.
@@ -54,9 +54,11 @@ This file tracks all tasks and improvements for the project. Each task is organi
 ---
 
 ## Completed
+### Bug & others Fixes
 - [x] LaTex view doesn't work.
-
+- [X] Rectify LaTex editor view to be able to see something on the screen and not the big keyboard.
+### Enhancements
 - [x] Adding LaTex editing and view system.
 - [x] Add icon to the tab.
-
+### Refactoring
 - [x] Gosh refactoring this monstrosity of files and folder is our priority !

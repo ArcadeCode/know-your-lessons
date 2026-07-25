@@ -26,8 +26,21 @@ export default function MathLiveFormulaComposer({ onInsert, onClose }) {
     const hideKeyboard = () => window.mathVirtualKeyboard?.hide()
     const handleInput = () => setIsEmpty(mf.value.trim().length === 0)
 
+    function handleGeometryChange() {
+      const rect = window.mathVirtualKeyboard.boundingRect
+      const appEl = document.querySelector('.app')
+      if (appEl) {
+        appEl.style.paddingBottom = rect.height > 0 ? `${rect.height}px` : ''
+      }
+      // Une fois la place réservée, on s'assure que le champ édité reste visible.
+      if (rect.height > 0) {
+        mf.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      }
+    }
+
     mf.addEventListener('focusin', showKeyboard)
     mf.addEventListener('input', handleInput)
+    window.mathVirtualKeyboard.addEventListener('geometrychange', handleGeometryChange)
 
     // Open the keyboard right away when the composer mounts.
     mf.focus()

@@ -1,7 +1,7 @@
 /* App shell: page frame, header, and tab navigation. */
 
 .app {
-  max-width: 980px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 20px 48px;
   min-height: 100%;

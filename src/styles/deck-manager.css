@@ -204,6 +204,7 @@
 
 .card-row-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding-top: 4px;
 }
