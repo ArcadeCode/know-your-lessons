@@ -15,6 +15,10 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "axios": "^1.21.1",
+    "dexie": "^4.4.7",
+    "katex": "^0.19.1",
+    "mathlive": "^0.111.4",
     "pinia": "^4.0.3",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
